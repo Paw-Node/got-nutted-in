@@ -6,7 +6,6 @@ import { validateHandle } from "@/lib/validate";
 
 export async function GET(request: NextRequest) {
   const desired = request.nextUrl.searchParams.get("handle") ?? "";
-  const account = request.nextUrl.searchParams.get("account") ?? "";
 
   const validation = validateHandle(desired);
   if (!validation.ok) {
@@ -21,9 +20,7 @@ export async function GET(request: NextRequest) {
 
   try {
     const client = getOAuthClient();
-    // `account` may be a Bluesky handle, DID, or PDS URL. Default to the
-    // bsky.social entrypoint where the user can pick their account.
-    const url = await client.authorize(account || "https://bsky.social", {
+    const url = await client.authorize("https://bsky.social", {
       state: validation.handle,
     });
     return NextResponse.redirect(url);

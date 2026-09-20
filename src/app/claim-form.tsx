@@ -32,7 +32,6 @@ export default function ClaimForm({
     state: "idle",
   });
   const [session, setSession] = useState<SessionInfo | null>(null);
-  const [account, setAccount] = useState("");
   const [registering, setRegistering] = useState(false);
   const [registered, setRegistered] = useState<string | null>(
     initialRegistered ?? null,
@@ -254,29 +253,10 @@ export default function ClaimForm({
         </div>
       ) : (
         <div className="space-y-3">
-          <div>
-            <label
-              htmlFor="account"
-              className="mb-2 block text-sm font-medium"
-            >
-              Your current Bluesky handle{" "}
-              <span className="font-normal text-zinc-500">(optional)</span>
-            </label>
-            <input
-              id="account"
-              type="text"
-              autoComplete="off"
-              spellCheck={false}
-              placeholder="you.bsky.social"
-              value={account}
-              onChange={(e) => setAccount(e.target.value)}
-              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 font-mono text-sm outline-none focus:ring-2 focus:ring-sky-500 dark:border-zinc-700 dark:bg-zinc-900"
-            />
-          </div>
           <a
             href={
               availability.state === "available"
-                ? `/oauth/login?handle=${encodeURIComponent(availability.handle)}${account ? `&account=${encodeURIComponent(account.trim())}` : ""}`
+                ? `/oauth/login?handle=${encodeURIComponent(availability.handle)}`
                 : undefined
             }
             aria-disabled={availability.state !== "available"}
