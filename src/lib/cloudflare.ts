@@ -23,11 +23,7 @@ async function recordsExist(name: string): Promise<boolean> {
 }
 
 export async function isHandleAvailable(handle: string): Promise<boolean> {
-  const [txtTaken, aTaken] = await Promise.all([
-    recordsExist(`_atproto.${handle}.${BASE_DOMAIN}`),
-    recordsExist(`${handle}.${BASE_DOMAIN}`),
-  ]);
-  return !txtTaken && !aTaken;
+  return !(await recordsExist(`_atproto.${handle}.${BASE_DOMAIN}`));
 }
 
 /** Find an existing subdomain already registered to this DID, if any. */
@@ -74,13 +70,7 @@ export async function releaseHandle(
     return false;
   }
 
-  const aPage = await cf.dns.records.list({
-    zone_id: CLOUDFLARE_ZONE_ID,
-    name: { exact: `${handle}.${BASE_DOMAIN}` },
-    per_page: 5,
-  });
-
-  for (const record of [...owned, ...aPage.result]) {
+  for (const record of owned) {
     if (record.id) {
       await cf.dns.records.delete(record.id, { zone_id: CLOUDFLARE_ZONE_ID });
     }
