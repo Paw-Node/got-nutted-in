@@ -13,8 +13,8 @@ jobs:
           node-version: 24
         
       - uses: pnpm/action-setup@v6
-        with:
-          version: latest
+        # with:
+        #   version: latest
 
       - name: Install modules
         run: pnpm install --frozen-lockfile
