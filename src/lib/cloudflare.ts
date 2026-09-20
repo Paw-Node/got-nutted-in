@@ -26,6 +26,28 @@ export async function isHandleAvailable(handle: string): Promise<boolean> {
   return !(await recordsExist(`_atproto.${handle}.${BASE_DOMAIN}`));
 }
 
+/**
+ * Resolve a claimed handle to its owning DID via the `_atproto` TXT record.
+ * Returns null if the handle is unclaimed.
+ */
+export async function lookupDidForHandle(
+  handle: string,
+): Promise<string | null> {
+  const cf = client();
+  const page = await cf.dns.records.list({
+    zone_id: CLOUDFLARE_ZONE_ID,
+    type: "TXT",
+    name: { exact: `_atproto.${handle}.${BASE_DOMAIN}` },
+    per_page: 5,
+  });
+  for (const record of page.result) {
+    const content = record.content?.replace(/^"|"$/g, "") ?? "";
+    const match = content.match(/^did=(.+)$/);
+    if (match) return match[1];
+  }
+  return null;
+}
+
 /** Find an existing subdomain already registered to this DID, if any. */
 export async function findHandleForDid(did: string): Promise<string | null> {
   const cf = client();
