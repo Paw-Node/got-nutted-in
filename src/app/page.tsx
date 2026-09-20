@@ -1,0 +1,38 @@
+import ClaimForm from "./claim-form";
+
+export default async function Home(props: PageProps<"/">) {
+  const searchParams = await props.searchParams;
+  const error =
+    typeof searchParams.error === "string" ? searchParams.error : undefined;
+  const registered =
+    typeof searchParams.registered === "string"
+      ? searchParams.registered
+      : undefined;
+  const existing =
+    typeof searchParams.existing === "string"
+      ? searchParams.existing
+      : undefined;
+
+  return (
+    <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-6 py-16">
+      <header className="mb-10 text-center">
+        <h1 className="text-3xl font-bold tracking-tight">
+          got<span className="text-sky-500">.nutted.in</span>
+        </h1>
+        <p className="mt-3 text-sm text-zinc-600 dark:text-zinc-400">
+          Claim a <span className="font-mono">*.got.nutted.in</span> subdomain
+          as your Bluesky handle.
+        </p>
+      </header>
+      <ClaimForm
+        initialError={error}
+        initialRegistered={registered}
+        initialExisting={existing}
+      />
+      <footer className="mt-12 text-center text-xs text-zinc-400 dark:text-zinc-600">
+        Registration is free. One handle per Bluesky account. We only ever see
+        your public DID.
+      </footer>
+    </main>
+  );
+}
