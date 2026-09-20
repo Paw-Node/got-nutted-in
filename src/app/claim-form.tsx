@@ -22,12 +22,14 @@ export default function ClaimForm({
   initialError,
   initialRegistered,
   initialExisting,
+  initialHandle,
 }: {
   initialError?: string;
   initialRegistered?: string;
   initialExisting?: string;
+  initialHandle?: string;
 }) {
-  const [input, setInput] = useState("");
+  const [input, setInput] = useState(initialHandle ?? "");
   const [availability, setAvailability] = useState<Availability>({
     state: "idle",
   });
@@ -109,12 +111,16 @@ export default function ClaimForm({
           // we land here with a pending handle, surface its availability so
           // the user can retry.
           check(data.pendingHandle);
+        } else if (initialHandle) {
+          // Arrived via a subdomain redirect (e.g. mochafox.got.nutted.in
+          // was unclaimed) with the handle prefilled from the URL.
+          check(initialHandle);
         }
       })
       .catch(() =>
         setSession({ did: null, bskyHandle: null, pendingHandle: null }),
       );
-  }, [check]);
+  }, [check, initialHandle]);
 
   const onInput = (value: string) => {
     setInput(value);
@@ -149,8 +155,8 @@ export default function ClaimForm({
             and pick &ldquo;DNS Panel&rdquo;
           </li>
           <li>
-            Tap &ldquo;Verify DNS Record&rdquo;. Please note the record is already in
-            place (it may take a little while to propagate)
+            Tap &ldquo;Verify DNS Record&rdquo;. The record is already in
+            place, so this should verify right away.
           </li>
         </ol>
       </div>

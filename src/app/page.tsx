@@ -12,6 +12,8 @@ export default async function Home(props: PageProps<"/">) {
     typeof searchParams.existing === "string"
       ? searchParams.existing
       : undefined;
+  const handle =
+    typeof searchParams.handle === "string" ? searchParams.handle : undefined;
 
   return (
     <main className="mx-auto flex min-h-screen max-w-lg flex-col justify-center px-6 py-16">
@@ -28,6 +30,7 @@ export default async function Home(props: PageProps<"/">) {
         initialError={error}
         initialRegistered={registered}
         initialExisting={existing}
+        initialHandle={handle}
       />
       <footer className="mt-12 text-center text-xs text-zinc-400 dark:text-zinc-600">
         <p>
