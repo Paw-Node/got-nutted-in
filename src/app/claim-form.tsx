@@ -171,7 +171,7 @@ export default function ClaimForm({
             type="text"
             autoComplete="off"
             spellCheck={false}
-            placeholder="david"
+            placeholder="mochafox"
             value={input}
             onChange={(e) => onInput(e.target.value)}
             className="w-full bg-transparent px-3 py-2.5 font-mono text-sm outline-none"
