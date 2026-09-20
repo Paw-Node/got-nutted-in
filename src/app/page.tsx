@@ -30,8 +30,13 @@ export default async function Home(props: PageProps<"/">) {
         initialExisting={existing}
       />
       <footer className="mt-12 text-center text-xs text-zinc-400 dark:text-zinc-600">
-        Registration is free. One handle per Bluesky account. We only ever see
-        your public DID.
+        <p>
+          Registration is free. One handle per Bluesky account. We only ever see
+          your public DID.
+        </p>
+        <p className="mt-2">
+          A service by <a href="https://pawnode.co" target="_blank" rel="noreferrer" className="underline hover:text-zinc-600 dark:hover:text-zinc-400">PawNode</a>.
+        </p>
       </footer>
     </main>
   );
