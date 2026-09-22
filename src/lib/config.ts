@@ -1,4 +1,4 @@
-export const BASE_DOMAIN = "got.nutted.in";
+export { BASE_DOMAIN } from "./domain";
 
 export const PUBLIC_URL = process.env.PUBLIC_URL ?? "http://127.0.0.1:3000";
 

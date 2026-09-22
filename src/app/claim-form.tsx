@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-
-const BASE_DOMAIN = "got.nutted.in";
+import { BASE_DOMAIN } from "@/lib/domain";
 
 type SessionInfo = {
   did: string | null;

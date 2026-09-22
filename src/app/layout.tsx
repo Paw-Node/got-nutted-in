@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { BASE_DOMAIN } from "@/lib/config";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -13,9 +14,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "got.nutted.in — Bluesky handles",
+  title: `${BASE_DOMAIN}`,
   description:
-    "Claim a *.got.nutted.in subdomain as your Bluesky handle.",
+    `Claim a *.${BASE_DOMAIN} subdomain as your Bluesky handle.`,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
