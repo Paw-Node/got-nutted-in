@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono } from "next/font/google";
 import { BASE_DOMAIN } from "@/lib/config";
 import "./globals.css";
@@ -25,7 +26,21 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <head>
+        <Script
+          src="https://u.pawnode.co/0b747956a67cc900"
+          data-website-id="07121269-1543-41a0-a4d3-ea299a8fe003"
+          strategy="beforeInteractive"
+        />
+        <Script
+          src="https://u.pawnode.co/recorder.js"
+          data-website-id="07121269-1543-41a0-a4d3-ea299a8fe003"
+          strategy="beforeInteractive"
+        />
+      </head>
+      <body className="min-h-full flex flex-col">
+        {children}
+      </body>
     </html>
   );
 }
